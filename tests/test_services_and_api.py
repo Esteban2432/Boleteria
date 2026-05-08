@@ -10,6 +10,7 @@ from app.services.sale_service import SaleService
 from app.schemas.event import EventCreate
 from app.schemas.sale import SaleCreate
 from app.main import app
+from app.core.config import get_settings
 
 
 def get_inmemory_session():
@@ -47,11 +48,10 @@ def test_sale_service_overbooking_and_create():
 
 def test_api_create_event_and_sale():
     client = TestClient(app)
-
-        # create event using legacy X-Admin-Token header (take value from settings)
+    # create event using legacy X-Admin-Token header (take value from settings)
     event_payload = {"name": "API Event", "description": "api", "event_date": "2026-08-01", "total_seats": 10}
-        settings = get_settings()
-        headers = {"X-Admin-Token": settings.admin_token}
+    settings = get_settings()
+    headers = {"X-Admin-Token": settings.admin_token}
     r = client.post("/events", json=event_payload, headers=headers)
     assert r.status_code == 201
     data = r.json()
