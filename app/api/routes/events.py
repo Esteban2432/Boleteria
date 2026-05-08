@@ -19,3 +19,10 @@ def list_events(db: Session = Depends(get_db)) -> list[EventRead]:
 def create_event(payload: EventCreate, db: Session = Depends(get_db)) -> EventRead:
     service = EventService(db)
     return service.create_event(payload)
+
+
+@router.get("/{event_id}", response_model=EventRead)
+def get_event(event_id: int, db: Session = Depends(get_db)) -> EventRead:
+    service = EventService(db)
+    event = service.get_event_or_404(event_id)
+    return service._to_read_model(event)

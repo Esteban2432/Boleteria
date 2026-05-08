@@ -18,3 +18,10 @@ class SaleService:
         self.db.commit()
         self.db.refresh(sale)
         return SaleRead.model_validate(sale)
+
+    def list_sales(self, event_id: int | None = None) -> list[SaleRead]:
+        query = self.db.query(Sale)
+        if event_id is not None:
+            query = query.filter(Sale.event_id == event_id)
+        sales = query.order_by(Sale.created_at.desc()).all()
+        return [SaleRead.model_validate(s) for s in sales]
