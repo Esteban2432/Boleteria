@@ -16,6 +16,8 @@ Backend simple de boleteria con FastAPI y SQLite.
 - `POST /events`
 - `POST /sales`
 
+- `POST /auth/login` (devuelve JWT para admin)
+
 `POST /events` y `POST /sales` requieren el header `X-Admin-Token`.
 
 ## Arranque local

@@ -8,7 +8,17 @@ class Settings(BaseSettings):
 
     app_name: str = "Boleteria"
     database_url: str = "sqlite:///./boleteria.db"
+    # legacy static token (optional)
     admin_token: str = "change-me"
+
+    # admin credentials for login (change in .env in production)
+    admin_username: str = "admin"
+    admin_password: str = "admin"
+
+    # JWT settings
+    jwt_secret: str = "change-me-secret"
+    jwt_algorithm: str = "HS256"
+    jwt_expiration_minutes: int = 60
 
 
 @lru_cache
