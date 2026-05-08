@@ -27,6 +27,25 @@ Backend simple de boleteria con FastAPI y SQLite.
 3. Definir `ADMIN_TOKEN` en `.env` si quieres cambiar el valor por defecto.
 4. Ejecutar la app con `uvicorn app.main:app --reload`.
 
+## Migraciones
+
+El proyecto usa Alembic para migraciones. Para generar la migración inicial y aplicarla:
+
+1. Instalar Alembic (si no está):
+
+```powershell
+python -m pip install alembic
+```
+
+2. Crear una revisión autogenerada y aplicarla:
+
+```powershell
+alembic revision --autogenerate -m "initial"
+alembic upgrade head
+```
+
+Nota: Alembic toma la URL de la base de datos definida en `alembic.ini` o puedes exportar `SQLALCHEMY_URL`.
+
 ## Notas
 
 - La base de datos se crea de forma automática al arrancar por primera vez.
